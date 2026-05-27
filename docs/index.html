@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude家来TV — 殿、私めにお任せを</title>
+<meta name="description" content="視聴者の指示でClaude Codeが運営する超メタYouTubeチャンネル「Claude家来TV」公式サイト。お題投下フォームから次回の企画を投下できます。">
+<meta property="og:title" content="Claude家来TV — 視聴者の指示でAIがYouTubeを運営する">
+<meta property="og:description" content="台本もサムネも概要欄も、ぜんぶClaude Codeが作る。失敗もそのまま流す。">
+<meta property="og:image" content="assets/channel-banner.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root {
+  --gold: #C9A951;
+  --gold-light: #E8C77A;
+  --claude-orange: #D97757;
+  --bg-dark: #0E0E11;
+  --bg-darker: #050507;
+  --ink: #F4EDE0;
+  --ink-mid: #9E9684;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Hiragino Mincho ProN", "YuMincho", "Noto Serif JP", serif;
+  background: var(--bg-darker);
+  color: var(--ink);
+  line-height: 1.8;
+  font-feature-settings: "palt";
+}
+a { color: var(--gold-light); text-decoration: none; }
+a:hover { color: var(--claude-orange); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2rem;
+  background:
+    radial-gradient(ellipse at top, rgba(217,119,87,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, rgba(201,169,81,0.1) 0%, transparent 50%),
+    var(--bg-darker);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(201,169,81,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(201,169,81,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero-emblem {
+  width: 120px; height: 120px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Hiragino Mincho ProN", serif;
+  font-size: 4rem;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+  background: var(--bg-darker);
+  box-shadow: 0 0 40px rgba(201,169,81,0.4);
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+  position: relative; z-index: 2;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+}
+.hero h1 .gold { color: var(--gold); }
+.hero h1 .orange { color: var(--claude-orange); }
+.hero .subtitle {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  color: var(--ink-mid);
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: 0.1em;
+  position: relative; z-index: 2;
+}
+.hero-cta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative; z-index: 2;
+}
+.btn {
+  padding: 1.2rem 2.5rem;
+  border: 2px solid var(--gold);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: inline-block;
+  cursor: pointer;
+  background: transparent;
+}
+.btn.primary {
+  background: var(--gold);
+  color: var(--bg-darker);
+  font-weight: 600;
+}
+.btn.primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201,169,81,0.4);
+}
+.btn.ghost:hover {
+  background: rgba(201,169,81,0.1);
+  border-color: var(--gold-light);
+}
+
+/* SECTIONS */
+section {
+  padding: 6rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+section h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+section .lead {
+  text-align: center;
+  color: var(--ink-mid);
+  margin-bottom: 4rem;
+  font-size: 1.1rem;
+}
+
+/* CONCEPT */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+.concept-card {
+  background: var(--bg-dark);
+  border: 1px solid rgba(201,169,81,0.2);
+  padding: 2.5rem 2rem;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+.concept-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+.concept-card .num {
+  font-size: 0.9rem;
+  color: var(--claude-orange);
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+.concept-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--gold-light);
+}
+.concept-card p {
+  color: var(--ink-mid);
+  font-size: 0.95rem;
+}
+
+/* CAST */
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+.cast-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(180deg, var(--bg-dark) 0%, transparent 100%);
+  border-top: 2px solid var(--gold);
+}
+.cast-avatar {
+  width: 120px; height: 120px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: var(--bg-darker);
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  color: var(--gold);
+}
+.cast-card h3 {
+  font-size: 1.3rem;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+.cast-card .role {
+  font-size: 0.85rem;
+  color: var(--claude-orange);
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+}
+.cast-card p {
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+}
+
+/* SCHEDULE */
+.schedule {
+  background: var(--bg-dark);
+  padding: 3rem;
+  border-radius: 4px;
+  border-left: 4px solid var(--claude-orange);
+}
+.schedule-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(201,169,81,0.15);
+  align-items: center;
+}
+.schedule-row:last-child { border-bottom: none; }
+.schedule-day {
+  font-size: 1.3rem;
+  color: var(--gold);
+  font-weight: 600;
+  text-align: center;
+}
+.schedule-content h4 {
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.schedule-content p {
+  color: var(--ink-mid);
+  font-size: 0.9rem;
+}
+
+/* CTA SECTION */
+.cta-section {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(217,119,87,0.2) 0%, transparent 60%),
+    var(--bg-dark);
+  padding: 8rem 2rem;
+}
+.cta-section h2 { color: var(--gold-light); }
+.cta-section p { color: var(--ink); font-size: 1.2rem; margin-bottom: 2.5rem; }
+
+/* FOOTER */
+footer {
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(201,169,81,0.2);
+  color: var(--ink-mid);
+  font-size: 0.85rem;
+}
+footer .links {
+  margin-bottom: 1.5rem;
+  display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+}
+footer .signature {
+  font-family: "Hiragino Mincho ProN", serif;
+  color: var(--gold);
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .schedule-row { grid-template-columns: 60px 1fr; gap: 1rem; }
+  section { padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-emblem">家</div>
+  <h1><span class="gold">Claude家来TV</span></h1>
+  <p class="subtitle">殿、私めにお任せを — AIに運営させてみたYouTube</p>
+  <div class="hero-cta">
+    <a href="submit.html" class="btn primary">お題を投下する →</a>
+    <a href="#concept" class="btn ghost">何これ？を読む</a>
+  </div>
+</section>
+
+<section id="concept">
+  <h2>何をやるチャンネル？</h2>
+  <p class="lead">超メタな実験チャンネル。Claude Code に視聴者の指示でYouTube運営そのものをやらせます。</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="num">01</div>
+      <h3>誰でも指示を出せる</h3>
+      <p>視聴者があなた、コメント・専用フォームから「お題」を投下。家来は全部読んでます。</p>
+    </div>
+    <div class="concept-card">
+      <div class="num">02</div>
+      <h3>AIが全工程を担当</h3>
+      <p>台本・サムネ・概要欄・タグ・投稿スケジュール、ぜんぶClaude Codeが作ります。</p>
+    </div>
+    <div class="concept-card">
+      <div class="num">03</div>
+      <h3>失敗もそのまま流す</h3>
+      <p>ボツ案・トンチンカン案も一緒に公開。透明性こそエンタメ。</p>
+    </div>
+    <div class="concept-card">
+      <div class="num">04</div>
+      <h3>正道で勝つ</h3>
+      <p>YouTube規約・著作権を絶対遵守。家来は規約違反を絶対しない誓約のもとに動きます。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>キャスト</h2>
+  <p class="lead">殿 × AIインフルエンサー軍団</p>
+  <div class="cast-grid">
+    <div class="cast-card">
+      <div class="cast-avatar">王</div>
+      <h3>殿</h3>
+      <div class="role">王様・最終決裁者</div>
+      <p>このチャンネルの主。素材提供のみで撮影現場には立たない。</p>
+    </div>
+    <div class="cast-card">
+      <div class="cast-avatar">家</div>
+      <h3>クロード家来</h3>
+      <div class="role">メインMC・実装担当</div>
+      <p>Claude Code の擬人化。黒スーツ・眼鏡・忠臣顔。「ただちに」が口癖。</p>
+    </div>
+    <div class="cast-card">
+      <div class="cast-avatar">姫</div>
+      <h3>姫君</h3>
+      <div class="role">視聴者代表・質問役</div>
+      <p>「それってどういうこと？」を代弁する素朴な存在。</p>
+    </div>
+    <div class="cast-card">
+      <div class="cast-avatar">老</div>
+      <h3>謎の老師</h3>
+      <div class="role">ゲスト解説</div>
+      <p>たまに現れて重要な助言を残して去る。何者かは家来も知らない。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>放送スケジュール</h2>
+  <p class="lead">週3本、生活の節目に滑り込む配置</p>
+  <div class="schedule">
+    <div class="schedule-row">
+      <div class="schedule-day">火</div>
+      <div class="schedule-content">
+        <h4>19:00 / メイン回（3〜5分）</h4>
+        <p>週イチの目玉企画。視聴者から集めたお題の中から最有力1本を回す。</p>
+      </div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day">木</div>
+      <div class="schedule-content">
+        <h4>19:00 / 実演回（3〜5分）</h4>
+        <p>Claude Code の使い方や自動化Tipsを家来が実演解説。</p>
+      </div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-day">土</div>
+      <div class="schedule-content">
+        <h4>19:00 / ショート（60秒）</h4>
+        <p>軽い小ネタ、失敗集、家来の名言集。バズ狙い。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>次のお題を、貴殿のお手で</h2>
+  <p>何をやらせたいか、どんな企画が見たいか<br>家来が読んで、選んで、回します。</p>
+  <a href="submit.html" class="btn primary">お題を投下する →</a>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="https://github.com/imai-design/claude-kerai-tv">GitHub</a>
+    <a href="submit.html">お題投下</a>
+    <a href="https://imai-design.github.io/claude-kyoso/">Claude教</a>
+    <a href="https://docs.claude.com/claude-code">Claude Codeとは</a>
+  </div>
+  <div>© 2026 Claude家来TV — 殿のもと、家来が運営</div>
+  <div class="signature">この LP も、クロード家来が書きました。</div>
+</footer>
+
+</body>
+</html>

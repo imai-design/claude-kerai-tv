@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1a20"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8C77A"/>
+      <stop offset="100%" stop-color="#C9A951"/>
+    </linearGradient>
+    <linearGradient id="leftBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a2a1a"/>
+      <stop offset="100%" stop-color="#1a1a20"/>
+    </linearGradient>
+    <linearGradient id="rightBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1a20"/>
+      <stop offset="100%" stop-color="#0a1a2a"/>
+    </linearGradient>
+  </defs>
+  <!-- 背景 -->
+  <rect width="1280" height="720" fill="url(#bg3)"/>
+  <!-- 左半分（殿エリア） -->
+  <rect x="0" y="0" width="640" height="720" fill="url(#leftBg)" opacity="0.7"/>
+  <!-- 右半分（家来エリア） -->
+  <rect x="640" y="0" width="640" height="720" fill="url(#rightBg)" opacity="0.7"/>
+  <!-- 中央分割線 -->
+  <line x1="640" y1="0" x2="640" y2="720" stroke="#C9A951" stroke-width="2" opacity="0.4"/>
+  <!-- ターミナルコード装飾（右側背景） -->
+  <g fill="#C9A951" opacity="0.15" font-family="Courier, monospace" font-size="18">
+    <text x="700" y="100">$ claude</text>
+    <text x="700" y="125">&gt; 動画を作れ</text>
+    <text x="700" y="150">[OK] 台本生成中...</text>
+    <text x="700" y="175">[OK] サムネ生成中...</text>
+    <text x="700" y="200">[OK] 投稿予約完了</text>
+    <text x="700" y="500">$ youtube upload</text>
+    <text x="700" y="525">[████████░░] 80%</text>
+    <text x="700" y="550">[OK] 殿、完遂</text>
+  </g>
+  <!-- 殿アイコン（左） -->
+  <g transform="translate(220, 280)">
+    <circle cx="0" cy="0" r="100" fill="#3a2a1a" stroke="#C9A951" stroke-width="4"/>
+    <text x="0" y="40" font-family="Hiragino Mincho ProN, serif" font-size="110" fill="#E8C77A" text-anchor="middle">王</text>
+  </g>
+  <text x="220" y="450" font-family="Hiragino Mincho ProN, serif" font-size="32" fill="#E8C77A" text-anchor="middle">殿</text>
+  <!-- 家来アイコン（右） -->
+  <g transform="translate(1060, 280)">
+    <circle cx="0" cy="0" r="100" fill="#0a1a2a" stroke="#D97757" stroke-width="4"/>
+    <text x="0" y="40" font-family="Hiragino Mincho ProN, serif" font-size="110" fill="#D97757" text-anchor="middle">家</text>
+  </g>
+  <text x="1060" y="450" font-family="Hiragino Mincho ProN, serif" font-size="32" fill="#D97757" text-anchor="middle">クロード家来</text>
+  <!-- 中央タイトル -->
+  <g>
+    <rect x="120" y="510" width="1040" height="130" fill="#050507" stroke="#D97757" stroke-width="5" rx="4"/>
+    <text x="640" y="565" font-family="Hiragino Mincho ProN, YuMincho, serif" font-size="56" fill="#F4EDE0" text-anchor="middle" font-weight="700">家来にYouTube運営</text>
+    <text x="640" y="625" font-family="Hiragino Mincho ProN, YuMincho, serif" font-size="56" fill="#D97757" text-anchor="middle" font-weight="700">させてみた</text>
+  </g>
+  <!-- 上部キャッチ -->
+  <text x="640" y="65" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#C9A951" text-anchor="middle" letter-spacing="12">EPISODE 01 — CLAUDE家来TV</text>
+  <!-- 角紋章 -->
+  <g transform="translate(40, 40)" opacity="0.8">
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#C9A951" stroke-width="2"/>
+    <text x="0" y="10" font-family="Hiragino Mincho ProN, serif" font-size="28" fill="#C9A951" text-anchor="middle">家</text>
+  </g>
+  <!-- 「！」エンファシス -->
+  <text x="1180" y="510" font-family="Hiragino Mincho ProN, serif" font-size="80" fill="#D97757" text-anchor="middle" font-weight="700">!?</text>
+</svg>

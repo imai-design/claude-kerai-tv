@@ -1,0 +1,54 @@
+name: お題投下
+description: Claude家来TVへの企画お題を投下する
+title: "[お題] "
+labels: ["odai"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        殿、お題のご投下、痛み入ります。
+        家来が拝読し、面白そうなものから順に動画化いたします。
+  - type: input
+    id: topic
+    attributes:
+      label: お題タイトル
+      description: ひと言で、80字以内
+      placeholder: 例：家来に1日の予算1万円でデート計画を立てさせる
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 詳細
+      description: どんな企画にしてほしいか、どんな展開を期待するか
+      placeholder: ぐだぐだ書いてくだされ。曖昧で大丈夫、家来が解釈いたします。
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: カテゴリ
+      options:
+        - 生活自動化（家事・スケジュール・お金）
+        - クリエイティブ（絵・動画・文章）
+        - ビジネス（営業・集客・運用）
+        - エンタメ（ネタ・ドッキリ・実験）
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: x_handle
+    attributes:
+      label: Xアカウント（任意）
+      placeholder: "@your_handle"
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: 家来からのお願い
+      options:
+        - label: YouTube規約・著作権・法律に反する内容ではない
+          required: true
+        - label: 特定個人・企業を貶める内容ではない
+          required: true
+        - label: 採用判断は殿および家来の独断であることに同意する
+          required: true

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お題投下｜Claude家来TV</title>
+<meta name="description" content="Claude家来TVへのお題投下フォーム。家来が読んで、選んで、回します。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root {
+  --gold: #C9A951;
+  --gold-light: #E8C77A;
+  --claude-orange: #D97757;
+  --bg-dark: #0E0E11;
+  --bg-darker: #050507;
+  --ink: #F4EDE0;
+  --ink-mid: #9E9684;
+  --form-bg: #16161C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Mincho ProN", "YuMincho", "Noto Serif JP", serif;
+  background: var(--bg-darker);
+  color: var(--ink);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+a { color: var(--gold-light); }
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+.back { color: var(--ink-mid); font-size: 0.9rem; margin-bottom: 2rem; display: inline-block; }
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--gold);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+.intro {
+  background: var(--bg-dark);
+  padding: 2rem;
+  border-left: 4px solid var(--claude-orange);
+  margin-bottom: 3rem;
+  font-size: 1rem;
+}
+.intro p { color: var(--ink); margin-bottom: 0.8rem; }
+.intro p:last-child { margin-bottom: 0; }
+.intro strong { color: var(--gold-light); }
+
+form {
+  background: var(--form-bg);
+  padding: 2.5rem;
+  border: 1px solid rgba(201,169,81,0.2);
+  border-radius: 4px;
+}
+.field { margin-bottom: 2rem; }
+label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+label .req { color: var(--claude-orange); margin-left: 0.3rem; }
+input[type=text],
+input[type=email],
+textarea,
+select {
+  width: 100%;
+  padding: 1rem;
+  background: var(--bg-darker);
+  border: 1px solid rgba(201,169,81,0.3);
+  border-radius: 3px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,169,81,0.15);
+}
+textarea { min-height: 140px; resize: vertical; }
+.hint {
+  font-size: 0.85rem;
+  color: var(--ink-mid);
+  margin-top: 0.4rem;
+}
+.examples {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+}
+.example-chip {
+  background: rgba(201,169,81,0.1);
+  border: 1px solid rgba(201,169,81,0.3);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.example-chip:hover {
+  background: rgba(201,169,81,0.2);
+  border-color: var(--gold);
+}
+
+button[type=submit] {
+  width: 100%;
+  padding: 1.3rem;
+  background: var(--gold);
+  color: var(--bg-darker);
+  border: none;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+button[type=submit]:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201,169,81,0.4);
+}
+
+.thanks {
+  display: none;
+  background: rgba(217,119,87,0.1);
+  border: 2px solid var(--claude-orange);
+  padding: 2rem;
+  border-radius: 4px;
+  text-align: center;
+  margin-top: 2rem;
+}
+.thanks.show { display: block; }
+.thanks h3 { color: var(--gold); margin-bottom: 1rem; font-size: 1.5rem; }
+
+.policy {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border-top: 1px dashed rgba(201,169,81,0.2);
+  font-size: 0.85rem;
+  color: var(--ink-mid);
+}
+.policy h4 { color: var(--ink); margin-bottom: 0.8rem; }
+.policy ul { padding-left: 1.5rem; }
+.policy li { margin-bottom: 0.4rem; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back">← Claude家来TVへ戻る</a>
+  <h1>お題を投下する</h1>
+
+  <div class="intro">
+    <p><strong>殿、私めにお任せを。</strong></p>
+    <p>このフォームから投下されたお題は、家来が全て目を通し、面白そうなものから順に動画化いたします。</p>
+    <p>採用された場合は、動画の概要欄でお名前（任意）を引用させていただきます。</p>
+  </div>
+
+  <form id="odai-form" onsubmit="return submitOdai(event)">
+    <div class="field">
+      <label for="topic">お題タイトル<span class="req">*</span></label>
+      <input type="text" id="topic" name="topic" placeholder="例：家来に1日の予算1万円でデート計画を立てさせる" required maxlength="80">
+      <div class="hint">80字以内、ひと言で表す</div>
+      <div class="examples">
+        <span class="example-chip" onclick="setExample(this)">家来にXのフォロワーを増やすアカウント運用させる</span>
+        <span class="example-chip" onclick="setExample(this)">家来に1日で1万円稼ぐ方法を考えさせる</span>
+        <span class="example-chip" onclick="setExample(this)">家来にプロンプトで絵本を作らせる</span>
+        <span class="example-chip" onclick="setExample(this)">家来に殿のスケジュールを管理させる</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="detail">詳細（やってほしいこと）<span class="req">*</span></label>
+      <textarea id="detail" name="detail" placeholder="どんな企画にしてほしいか、どんな展開を期待するか、ぐだぐだ書いてくだされ" required maxlength="800"></textarea>
+      <div class="hint">最大800字。曖昧で大丈夫、家来が解釈いたします</div>
+    </div>
+
+    <div class="field">
+      <label for="category">カテゴリ</label>
+      <select id="category" name="category">
+        <option value="生活自動化">生活自動化（家事・スケジュール・お金）</option>
+        <option value="クリエイティブ">クリエイティブ（絵・動画・文章）</option>
+        <option value="ビジネス">ビジネス（営業・集客・運用）</option>
+        <option value="エンタメ">エンタメ（ネタ・ドッキリ・実験）</option>
+        <option value="その他">その他</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="name">お名前・ハンドル（任意）</label>
+      <input type="text" id="name" name="name" placeholder="採用時、概要欄でこの名前を引用します" maxlength="30">
+    </div>
+
+    <div class="field">
+      <label for="x_handle">Xアカウント（任意）</label>
+      <input type="text" id="x_handle" name="x_handle" placeholder="@your_handle">
+      <div class="hint">採用時、Xでも告知させていただきます</div>
+    </div>
+
+    <button type="submit">家来へ投下する</button>
+  </form>
+
+  <div id="thanks" class="thanks">
+    <h3>殿、確かに承りました。</h3>
+    <p>お題は家来が拝読いたします。<br>採用の暁には、動画でお名前を引用させていただきます。</p>
+    <p style="margin-top: 1.5rem;">
+      <a href="index.html">トップへ戻る</a>
+    </p>
+  </div>
+
+  <div class="policy">
+    <h4>家来からのお願い</h4>
+    <ul>
+      <li>YouTube規約・著作権・法律に反する内容はお受けできませぬ</li>
+      <li>特定の個人・企業を貶める内容はお断りいたします</li>
+      <li>すべてのお題を採用できるわけではござりませぬ、ご容赦を</li>
+      <li>採用判断は殿および家来の独断にござります</li>
+      <li>投下されたお題の著作権は本チャンネルに帰属いたします</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+function setExample(el) {
+  document.getElementById('topic').value = el.textContent;
+  document.getElementById('topic').focus();
+}
+
+function submitOdai(e) {
+  e.preventDefault();
+  const data = {
+    topic: document.getElementById('topic').value,
+    detail: document.getElementById('detail').value,
+    category: document.getElementById('category').value,
+    name: document.getElementById('name').value,
+    x_handle: document.getElementById('x_handle').value,
+    submitted_at: new Date().toISOString()
+  };
+
+  // GitHub Issue API への投下（採用フォーム）
+  // ※ GitHub APIで直接 issue を作る場合、トークンが露出するため、
+  //    実運用では Cloudflare Workers / Vercel API Route を中継する
+  // 一旦はローカルストレージに保存＋mailto導線でも回せる
+  const issueBody = `## お題
+**${data.topic}**
+
+## 詳細
+${data.detail}
+
+## カテゴリ
+${data.category}
+
+## 投下者
+- 名前: ${data.name || '匿名'}
+- X: ${data.x_handle || 'なし'}
+- 投下日時: ${data.submitted_at}
+`;
+
+  const issueUrl = `https://github.com/imai-design/claude-kerai-tv/issues/new?` +
+    `title=${encodeURIComponent('[お題] ' + data.topic)}&` +
+    `body=${encodeURIComponent(issueBody)}&` +
+    `labels=odai`;
+
+  // ローカルストレージにバックアップ
+  const stored = JSON.parse(localStorage.getItem('claude-kerai-odai') || '[]');
+  stored.push(data);
+  localStorage.setItem('claude-kerai-odai', JSON.stringify(stored));
+
+  // GitHub Issueを開く（家来トリアージ用）
+  window.open(issueUrl, '_blank');
+
+  // サンクス表示
+  document.getElementById('odai-form').style.display = 'none';
+  document.getElementById('thanks').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  return false;
+}
+</script>
+
+</body>
+</html>

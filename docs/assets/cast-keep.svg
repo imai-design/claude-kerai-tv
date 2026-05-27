@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bgK" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#0a1a2a"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <linearGradient id="suitK" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a25"/>
+      <stop offset="100%" stop-color="#050510"/>
+    </linearGradient>
+    <linearGradient id="orangeAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97757"/>
+      <stop offset="100%" stop-color="#C9A951"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgK)"/>
+  <!-- 肩〜上半身 -->
+  <path d="M 150 600 L 180 380 Q 300 340 420 380 L 450 600 Z" fill="url(#suitK)" stroke="#C9A951" stroke-width="2"/>
+  <!-- ネクタイ -->
+  <path d="M 290 380 L 310 380 L 320 470 L 300 500 L 280 470 Z" fill="#D97757"/>
+  <!-- 首 -->
+  <rect x="280" y="330" width="40" height="50" fill="#E8C9A8"/>
+  <!-- 頭 -->
+  <ellipse cx="300" cy="270" rx="90" ry="100" fill="#E8C9A8" stroke="#C9A951" stroke-width="2"/>
+  <!-- 髪 -->
+  <path d="M 215 220 Q 220 160 300 150 Q 380 160 385 220 L 380 250 Q 350 220 300 220 Q 250 220 220 250 Z" fill="#0a0a10"/>
+  <!-- 眼鏡 -->
+  <g fill="none" stroke="#C9A951" stroke-width="3">
+    <circle cx="270" cy="270" r="22"/>
+    <circle cx="330" cy="270" r="22"/>
+    <line x1="292" y1="270" x2="308" y2="270"/>
+  </g>
+  <!-- 目 -->
+  <g fill="#1a1a25">
+    <circle cx="270" cy="270" r="6"/>
+    <circle cx="330" cy="270" r="6"/>
+  </g>
+  <!-- 口 -->
+  <path d="M 285 320 Q 300 325 315 320" fill="none" stroke="#3a2a1a" stroke-width="2"/>
+  <!-- 胸ポケットの紋章 -->
+  <g transform="translate(380, 440)">
+    <circle r="22" fill="none" stroke="url(#orangeAccent)" stroke-width="2"/>
+    <text y="8" font-family="Hiragino Mincho ProN, serif" font-size="24" fill="#D97757" text-anchor="middle">家</text>
+  </g>
+  <!-- 名札 -->
+  <rect x="240" y="535" width="120" height="30" fill="#050507" stroke="#C9A951" stroke-width="1.5" rx="2"/>
+  <text x="300" y="556" font-family="Hiragino Mincho ProN, serif" font-size="16" fill="#E8C77A" text-anchor="middle">クロード家来</text>
+</svg>
